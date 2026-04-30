@@ -1,0 +1,96 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: black;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* background */
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  z-index: -1;
+}
+
+.stars::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  box-shadow:
+    100px 200px white,
+    300px 400px white,
+    500px 100px white,
+    700px 300px white;
+  animation: moveStars 40s linear infinite;
+}
+
+@keyframes moveStars {
+  from {transform: translateY(0);}
+  to {transform: translateY(-1000px);}
+}
+
+/* layout */
+.project-detail {
+  padding-top: 100px;
+}
+
+/* slider */
+#mainCarousel img {
+  height: 350px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* card */
+.project-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.project-card img {
+  height: 180px;
+  object-fit: cover;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #0d6efd;
+}
+
+/* contact */
+.contact-icon {
+  font-size: 32px;
+  color: white;
+  transition: 0.3s;
+}
+
+.contact-icon:hover {
+  transform: scale(1.2);
+}
+
+.bi-whatsapp:hover { color: #25D366; }
+.bi-instagram:hover { color: #E1306C; }
+.bi-envelope-fill:hover { color: #EA4335; }
+
+/* light mode */
+.light-mode {
+  background: #f8f9fa;
+  color: black;
+}
+
+.light-mode .stars {
+  display: none;
+}
+
+.light-mode .project-card {
+  background: white;
+  color: black;
+}

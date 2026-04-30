@@ -1,0 +1,167 @@
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: black;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ===== BACKGROUND (NO STATIC DOTS) ===== */
+.stars, .stars2 {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -3;
+}
+
+/* kecil */
+.stars::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  box-shadow:
+    100px 200px white,
+    300px 400px white,
+    500px 100px white,
+    700px 300px white,
+    900px 500px white,
+    1200px 200px white,
+    1400px 400px white;
+  animation: move 50s linear infinite;
+}
+
+/* besar */
+.stars2::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  box-shadow:
+    150px 250px white,
+    350px 150px white,
+    550px 450px white,
+    750px 250px white,
+    950px 350px white;
+  animation: move 100s linear infinite;
+}
+
+@keyframes move {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2000px); }
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+}
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== LOGIN BOX ===== */
+.login-box {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  width: 700px;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 0 25px rgba(0, 123, 255, 0.3);
+  animation: fade 1s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* FOTO */
+.profile-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+  margin-bottom: 15px;
+}
+
+/* ===== PROJECT (HIDDEN AWAL) ===== */
+#project {
+  display: none;
+  opacity: 0;
+  transition: 0.5s;
+}
+
+#project.show {
+  opacity: 1;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+}
+
+/* ===== LIGHT MODE ===== */
+.light-mode {
+  background: #f8f9fa;
+  color: black;
+}
+
+.light-mode .stars,
+.light-mode .stars2 {
+  display: none;
+}
+
+.light-mode .login-box,
+.light-mode .card {
+  background: white;
+  color: black;
+}
+
+/* ===== TOGGLE BUTTON MODERN ===== */
+.mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 16px;
+  border-radius: 50px;
+  border: none;
+
+  background: rgba(255,255,255,0.1);
+  color: white;
+
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+/* hover effect */
+.mode-toggle:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.05);
+}
+
+/* icon */
+.mode-toggle .icon {
+  font-size: 18px;
+}
+
+/* light mode */
+.light-mode .mode-toggle {
+  background: rgba(0,0,0,0.1);
+  color: black;
+}
